@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.ipynb_checkpoints/
+data/index_api/
+output*.txt
+*.parquet
+*.log
+# secrets/env files
+.env
+*.env
+local.env
+!env.example
+

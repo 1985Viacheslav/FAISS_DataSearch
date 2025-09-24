@@ -1,0 +1,27 @@
+services:
+  api:
+    build: .
+    container_name: faiss_api
+    ports:
+      - "8000:8000"
+    env_file:
+      - local.env
+    environment:
+      - ENV=production
+      - DATA_PATH=${DATA_PATH:-/app/data/database.xlsx}
+      - INDEX_DIR=${INDEX_DIR:-/app/data/index_api}
+      - MODEL_NAME=${MODEL_NAME:-cointegrated/rubert-tiny2}
+    volumes:
+      - ./data:/app/data
+  bot:
+    build: .
+    container_name: faiss_bot
+    depends_on:
+      - api
+    env_file:
+      - local.env
+    environment:
+      - ENV=production
+      - API_BASE=${API_BASE:-http://api:8000}
+    command: python -m app.bot
+
